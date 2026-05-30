@@ -14,19 +14,14 @@ namespace CpParcial2Abct
             InitializeComponent();
         }
 
-        // -------------------------------------------------------
-        // CARGA
-        // -------------------------------------------------------
         private void FrmPrograma_Load(object sender, EventArgs e)
         {
-            Size = new System.Drawing.Size(985, 370);
+            Size = new System.Drawing.Size(885, 300);
             listar();
             cargarCanal();
+            cargarCategorias();
         }
 
-        // -------------------------------------------------------
-        // LISTADO
-        // -------------------------------------------------------
         private void listar()
         {
             var lista = ProgramaCln.listarConCanal(txtParametro.Text);
@@ -34,34 +29,43 @@ namespace CpParcial2Abct
 
             if (dgvLista.Columns.Count == 0) return;
 
-            dgvLista.Columns["id"].Visible      = false;
-            dgvLista.Columns["idCanal"].Visible = false;
-            dgvLista.Columns["estado"].Visible  = false;
+            // Ocultar columnas
+            if (dgvLista.Columns.Contains("id")) dgvLista.Columns["id"].Visible = false;
+            if (dgvLista.Columns.Contains("idCanal")) dgvLista.Columns["idCanal"].Visible = false;
+            if (dgvLista.Columns.Contains("idCategoria")) dgvLista.Columns["idCategoria"].Visible = false;
+            if (dgvLista.Columns.Contains("estado")) dgvLista.Columns["estado"].Visible = false;
 
-            dgvLista.Columns["canal"].HeaderText        = "Canal";
-            dgvLista.Columns["titulo"].HeaderText       = "Título";
-            dgvLista.Columns["descripcion"].HeaderText  = "Descripción";
-            dgvLista.Columns["duracion"].HeaderText     = "Duración (min)";
-            dgvLista.Columns["productor"].HeaderText    = "Productor";
-            dgvLista.Columns["fechaEstreno"].HeaderText = "Fecha de Estreno";
+            // Encabezados
+            if (dgvLista.Columns.Contains("canal")) dgvLista.Columns["canal"].HeaderText = "Canal";
+            if (dgvLista.Columns.Contains("categoria")) dgvLista.Columns["categoria"].HeaderText = "Categoría";
+            if (dgvLista.Columns.Contains("titulo")) dgvLista.Columns["titulo"].HeaderText = "Título";
+            if (dgvLista.Columns.Contains("descripcion")) dgvLista.Columns["descripcion"].HeaderText = "Descripción";
+            if (dgvLista.Columns.Contains("duracion")) dgvLista.Columns["duracion"].HeaderText = "Duración (min)";
+            if (dgvLista.Columns.Contains("productor")) dgvLista.Columns["productor"].HeaderText = "Productor";
+            if (dgvLista.Columns.Contains("fechaEstreno")) dgvLista.Columns["fechaEstreno"].HeaderText = "Fecha Estreno";
 
             bool hayDatos = lista.Count > 0;
             if (hayDatos) dgvLista.CurrentCell = dgvLista.Rows[0].Cells["titulo"];
-            btnEditar.Enabled   = hayDatos;
+            btnEditar.Enabled = hayDatos;
             btnEliminar.Enabled = hayDatos;
         }
 
         private void cargarCanal()
         {
-            cbxCanal.DataSource    = CanalCln.listar();
-            cbxCanal.ValueMember   = "id";
+            cbxCanal.DataSource = CanalCln.listar();
+            cbxCanal.ValueMember = "id";
             cbxCanal.DisplayMember = "nombre";
             cbxCanal.SelectedIndex = -1;
         }
 
-        // -------------------------------------------------------
-        // BÚSQUEDA
-        // -------------------------------------------------------
+        private void cargarCategorias()
+        {
+            cbxCategoria.DataSource = CategoriaProgramaCln.listar();
+            cbxCategoria.ValueMember = "id";
+            cbxCategoria.DisplayMember = "nombre";
+            cbxCategoria.SelectedIndex = -1;
+        }
+
         private void btnBuscar_Click(object sender, EventArgs e) => listar();
 
         private void txtParametro_KeyPress(object sender, KeyPressEventArgs e)
@@ -69,13 +73,10 @@ namespace CpParcial2Abct
             if (e.KeyChar == (char)Keys.Enter) listar();
         }
 
-        // -------------------------------------------------------
-        // FORMULARIO DE DATOS (mostrar / ocultar)
-        // -------------------------------------------------------
         private void mostrarFormulario()
         {
             pnlAcciones.Enabled = false;
-            Size = new System.Drawing.Size(985, 520);
+            Size = new System.Drawing.Size(985, 560);
         }
 
         private void ocultarFormulario()
@@ -84,9 +85,6 @@ namespace CpParcial2Abct
             Size = new System.Drawing.Size(985, 370);
         }
 
-        // -------------------------------------------------------
-        // NUEVO
-        // -------------------------------------------------------
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             esNuevo = true;
@@ -95,9 +93,6 @@ namespace CpParcial2Abct
             txtTitulo.Focus();
         }
 
-        // -------------------------------------------------------
-        // EDITAR
-        // -------------------------------------------------------
         private void btnEditar_Click(object sender, EventArgs e)
         {
             esNuevo = false;
@@ -107,24 +102,19 @@ namespace CpParcial2Abct
             int id = (int)dgvLista.CurrentRow.Cells["id"].Value;
             var programa = ProgramaCln.obtenerUno(id);
 
-            cbxCanal.SelectedValue     = programa.idCanal;
-            txtTitulo.Text             = programa.titulo;
-            txtDescripcion.Text        = programa.descripcion;
-            nudDuracion.Value          = programa.duracion;
-            txtProductor.Text          = programa.productor;
-            dtpFechaEstreno.Value      = programa.fechaEstreno;
+            cbxCanal.SelectedValue = programa.idCanal;
+            cbxCategoria.SelectedValue = programa.idCategoriaPrograma;
+            txtTitulo.Text = programa.titulo;
+            txtDescripcion.Text = programa.descripcion;
+            nudDuracion.Value = programa.duracion;
+            txtProductor.Text = programa.productor;
+            dtpFechaEstreno.Value = programa.fechaEstreno;
 
             txtTitulo.Focus();
         }
 
-        // -------------------------------------------------------
-        // CANCELAR
-        // -------------------------------------------------------
         private void btnCancelar_Click(object sender, EventArgs e) => ocultarFormulario();
 
-        // -------------------------------------------------------
-        // VALIDAR
-        // -------------------------------------------------------
         private bool validar()
         {
             bool esValido = true;
@@ -133,6 +123,11 @@ namespace CpParcial2Abct
             if (cbxCanal.SelectedIndex == -1)
             {
                 erpCanal.SetError(cbxCanal, "El Canal es obligatorio");
+                esValido = false;
+            }
+            if (cbxCategoria.SelectedIndex == -1)
+            {
+                erpCategoria.SetError(cbxCategoria, "La Categoría es obligatoria");
                 esValido = false;
             }
             if (string.IsNullOrWhiteSpace(txtTitulo.Text))
@@ -159,20 +154,18 @@ namespace CpParcial2Abct
             return esValido;
         }
 
-        // -------------------------------------------------------
-        // GUARDAR
-        // -------------------------------------------------------
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!validar()) return;
 
             var programa = new Programa
             {
-                idCanal      = (int)cbxCanal.SelectedValue,
-                titulo       = txtTitulo.Text.Trim(),
-                descripcion  = txtDescripcion.Text.Trim(),
-                duracion     = (int)nudDuracion.Value,
-                productor    = txtProductor.Text.Trim(),
+                idCanal = (int)cbxCanal.SelectedValue,
+                idCategoriaPrograma = (int)cbxCategoria.SelectedValue,
+                titulo = txtTitulo.Text.Trim(),
+                descripcion = txtDescripcion.Text.Trim(),
+                duracion = (int)nudDuracion.Value,
+                productor = txtProductor.Text.Trim(),
                 fechaEstreno = dtpFechaEstreno.Value.Date
             };
 
@@ -194,12 +187,9 @@ namespace CpParcial2Abct
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // -------------------------------------------------------
-        // ELIMINAR (lógico)
-        // -------------------------------------------------------
         private void btnEliminar_Click(object sender, EventArgs e)
         {
-            int    id     = (int)dgvLista.CurrentRow.Cells["id"].Value;
+            int id = (int)dgvLista.CurrentRow.Cells["id"].Value;
             string titulo = dgvLista.CurrentRow.Cells["titulo"].Value.ToString();
 
             var resultado = MessageBox.Show(
@@ -216,17 +206,12 @@ namespace CpParcial2Abct
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // -------------------------------------------------------
-        // CERRAR
-        // -------------------------------------------------------
         private void btnCerrar_Click(object sender, EventArgs e) => Close();
 
-        // -------------------------------------------------------
-        // AUXILIARES
-        // -------------------------------------------------------
         private void limpiar()
         {
             cbxCanal.SelectedIndex = -1;
+            cbxCategoria.SelectedIndex = -1;
             txtTitulo.Clear();
             txtDescripcion.Clear();
             nudDuracion.Value = 0;
@@ -238,6 +223,7 @@ namespace CpParcial2Abct
         private void resetearErrores()
         {
             erpCanal.Clear();
+            erpCategoria.Clear();
             erpTitulo.Clear();
             erpDescripcion.Clear();
             erpDuracion.Clear();

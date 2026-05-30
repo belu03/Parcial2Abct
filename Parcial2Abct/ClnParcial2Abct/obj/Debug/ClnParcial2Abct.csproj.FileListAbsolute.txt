@@ -24,3 +24,16 @@ D:\SIS457\Parcial2Abct.1\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.
 D:\SIS457\Parcial2Abct.1\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParci.EB80E772.Up2Date
 D:\SIS457\Parcial2Abct.1\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.dll
 D:\SIS457\Parcial2Abct.1\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.pdb
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\ClnParcial2Abct.dll.config
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\ClnParcial2Abct.dll
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\ClnParcial2Abct.pdb
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\CadParcial2Abct.dll
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\EntityFramework.dll
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\CadParcial2Abct.pdb
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\CadParcial2Abct.dll.config
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\bin\Debug\EntityFramework.xml
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.csproj.AssemblyReference.cache
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.csproj.CoreCompileInputs.cache
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParci.EB80E772.Up2Date
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.dll
+D:\SIS457\Parcial2Abct\Parcial2Abct\ClnParcial2Abct\obj\Debug\ClnParcial2Abct.pdb

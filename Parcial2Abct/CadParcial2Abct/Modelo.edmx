@@ -14,12 +14,21 @@
           <Property Name="frecuencia" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="estado" Type="smallint" Nullable="false" />
         </EntityType>
+        <EntityType Name="CategoriaPrograma">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="estado" Type="smallint" Nullable="false" />
+        </EntityType>
         <EntityType Name="Programa">
           <Key>
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="idCanal" Type="int" Nullable="false" />
+          <Property Name="idCategoriaPrograma" Type="int" Nullable="false" />
           <Property Name="titulo" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="descripcion" Type="varchar" MaxLength="250" Nullable="false" />
           <Property Name="duracion" Type="int" Nullable="false" />
@@ -39,11 +48,28 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Programa_CategoriaPrograma">
+          <End Role="CategoriaPrograma" Type="Self.CategoriaPrograma" Multiplicity="1" />
+          <End Role="Programa" Type="Self.Programa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriaPrograma">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Programa">
+              <PropertyRef Name="idCategoriaPrograma" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Parcial2AbctModelStoreContainer">
           <EntitySet Name="Canal" EntityType="Self.Canal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CategoriaPrograma" EntityType="Self.CategoriaPrograma" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Programa" EntityType="Self.Programa" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_Programa_Canal" Association="Self.FK_Programa_Canal">
             <End Role="Canal" EntitySet="Canal" />
+            <End Role="Programa" EntitySet="Programa" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Programa_CategoriaPrograma" Association="Self.FK_Programa_CategoriaPrograma">
+            <End Role="CategoriaPrograma" EntitySet="CategoriaPrograma" />
             <End Role="Programa" EntitySet="Programa" />
           </AssociationSet>
         </EntityContainer>
@@ -62,12 +88,22 @@
           <Property Name="estado" Type="Int16" Nullable="false" />
           <NavigationProperty Name="Programa" Relationship="Self.FK_Programa_Canal" FromRole="Canal" ToRole="Programa" />
         </EntityType>
+        <EntityType Name="CategoriaPrograma">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="estado" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="Programa" Relationship="Self.FK_Programa_CategoriaPrograma" FromRole="CategoriaPrograma" ToRole="Programa" />
+        </EntityType>
         <EntityType Name="Programa">
           <Key>
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="idCanal" Type="Int32" Nullable="false" />
+          <Property Name="idCategoriaPrograma" Type="Int32" Nullable="false" />
           <Property Name="titulo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="descripcion" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="duracion" Type="Int32" Nullable="false" />
@@ -75,6 +111,7 @@
           <Property Name="fechaEstreno" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="estado" Type="Int16" Nullable="false" />
           <NavigationProperty Name="Canal" Relationship="Self.FK_Programa_Canal" FromRole="Programa" ToRole="Canal" />
+          <NavigationProperty Name="CategoriaPrograma" Relationship="Self.FK_Programa_CategoriaPrograma" FromRole="Programa" ToRole="CategoriaPrograma" />
         </EntityType>
         <Association Name="FK_Programa_Canal">
           <End Role="Canal" Type="Self.Canal" Multiplicity="1" />
@@ -88,11 +125,28 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Parcial2AbctEntities" annotation:LazyLoadingEnabled="true">
+        <Association Name="FK_Programa_CategoriaPrograma">
+          <End Role="CategoriaPrograma" Type="Self.CategoriaPrograma" Multiplicity="1" />
+          <End Role="Programa" Type="Self.Programa" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriaPrograma">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Programa">
+              <PropertyRef Name="idCategoriaPrograma" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Parcial2AbctEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Canal" EntityType="Self.Canal" />
+          <EntitySet Name="CategoriaPrograma" EntityType="Self.CategoriaPrograma" />
           <EntitySet Name="Programa" EntityType="Self.Programa" />
           <AssociationSet Name="FK_Programa_Canal" Association="Self.FK_Programa_Canal">
             <End Role="Canal" EntitySet="Canal" />
+            <End Role="Programa" EntitySet="Programa" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Programa_CategoriaPrograma" Association="Self.FK_Programa_CategoriaPrograma">
+            <End Role="CategoriaPrograma" EntitySet="CategoriaPrograma" />
             <End Role="Programa" EntitySet="Programa" />
           </AssociationSet>
         </EntityContainer>
@@ -101,7 +155,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Parcial2AbctModelStoreContainer" CdmEntityContainer="Parcial2AbctEntities">
+        <EntityContainerMapping StorageEntityContainer="Parcial2AbctModelStoreContainer" CdmEntityContainer="Parcial2AbctEntities1">
           <EntitySetMapping Name="Canal">
             <EntityTypeMapping TypeName="Parcial2AbctModel.Canal">
               <MappingFragment StoreEntitySet="Canal">
@@ -112,11 +166,21 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="CategoriaPrograma">
+            <EntityTypeMapping TypeName="Parcial2AbctModel.CategoriaPrograma">
+              <MappingFragment StoreEntitySet="CategoriaPrograma">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Programa">
             <EntityTypeMapping TypeName="Parcial2AbctModel.Programa">
               <MappingFragment StoreEntitySet="Programa">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="idCanal" ColumnName="idCanal" />
+                <ScalarProperty Name="idCategoriaPrograma" ColumnName="idCategoriaPrograma" />
                 <ScalarProperty Name="titulo" ColumnName="titulo" />
                 <ScalarProperty Name="descripcion" ColumnName="descripcion" />
                 <ScalarProperty Name="duracion" ColumnName="duracion" />

@@ -13,10 +13,10 @@ namespace CadParcial2Abct
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class Parcial2AbctEntities : DbContext
+    public partial class Parcial2AbctEntities1 : DbContext
     {
-        public Parcial2AbctEntities()
-            : base("name=Parcial2AbctEntities")
+        public Parcial2AbctEntities1()
+            : base("name=Parcial2AbctEntities1")
         {
         }
     
@@ -26,6 +26,7 @@ namespace CadParcial2Abct
         }
     
         public virtual DbSet<Canal> Canal { get; set; }
+        public virtual DbSet<CategoriaPrograma> CategoriaPrograma { get; set; }
         public virtual DbSet<Programa> Programa { get; set; }
     }
 }

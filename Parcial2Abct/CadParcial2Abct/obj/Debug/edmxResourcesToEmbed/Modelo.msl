@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-  <EntityContainerMapping StorageEntityContainer="Parcial2AbctModelStoreContainer" CdmEntityContainer="Parcial2AbctEntities">
+  <EntityContainerMapping StorageEntityContainer="Parcial2AbctModelStoreContainer" CdmEntityContainer="Parcial2AbctEntities1">
     <EntitySetMapping Name="Canal">
       <EntityTypeMapping TypeName="Parcial2AbctModel.Canal">
         <MappingFragment StoreEntitySet="Canal">
@@ -11,11 +11,21 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="CategoriaPrograma">
+      <EntityTypeMapping TypeName="Parcial2AbctModel.CategoriaPrograma">
+        <MappingFragment StoreEntitySet="CategoriaPrograma">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="nombre" ColumnName="nombre" />
+          <ScalarProperty Name="estado" ColumnName="estado" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Programa">
       <EntityTypeMapping TypeName="Parcial2AbctModel.Programa">
         <MappingFragment StoreEntitySet="Programa">
           <ScalarProperty Name="id" ColumnName="id" />
           <ScalarProperty Name="idCanal" ColumnName="idCanal" />
+          <ScalarProperty Name="idCategoriaPrograma" ColumnName="idCategoriaPrograma" />
           <ScalarProperty Name="titulo" ColumnName="titulo" />
           <ScalarProperty Name="descripcion" ColumnName="descripcion" />
           <ScalarProperty Name="duracion" ColumnName="duracion" />

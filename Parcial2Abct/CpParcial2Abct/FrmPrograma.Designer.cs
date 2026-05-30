@@ -47,6 +47,9 @@ namespace CpParcial2Abct
             this.erpDescripcion = new System.Windows.Forms.ErrorProvider(this.components);
             this.erpDuracion = new System.Windows.Forms.ErrorProvider(this.components);
             this.erpProductor = new System.Windows.Forms.ErrorProvider(this.components);
+            this.label1 = new System.Windows.Forms.Label();
+            this.cbxCategoria = new System.Windows.Forms.ComboBox();
+            this.erpCategoria = new System.Windows.Forms.ErrorProvider(this.components);
             this.gbxLista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLista)).BeginInit();
             this.pnlAcciones.SuspendLayout();
@@ -57,6 +60,7 @@ namespace CpParcial2Abct
             ((System.ComponentModel.ISupportInitialize)(this.erpDescripcion)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.erpDuracion)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.erpProductor)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.erpCategoria)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -83,7 +87,7 @@ namespace CpParcial2Abct
             // txtParametro
             // 
             this.txtParametro.Location = new System.Drawing.Point(195, 37);
-            this.txtParametro.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtParametro.Margin = new System.Windows.Forms.Padding(2);
             this.txtParametro.MaxLength = 100;
             this.txtParametro.Name = "txtParametro";
             this.txtParametro.Size = new System.Drawing.Size(286, 20);
@@ -93,7 +97,7 @@ namespace CpParcial2Abct
             // btnBuscar
             // 
             this.btnBuscar.Location = new System.Drawing.Point(486, 35);
-            this.btnBuscar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnBuscar.Margin = new System.Windows.Forms.Padding(2);
             this.btnBuscar.Name = "btnBuscar";
             this.btnBuscar.Size = new System.Drawing.Size(68, 24);
             this.btnBuscar.TabIndex = 3;
@@ -104,9 +108,9 @@ namespace CpParcial2Abct
             // 
             this.gbxLista.Controls.Add(this.dgvLista);
             this.gbxLista.Location = new System.Drawing.Point(6, 65);
-            this.gbxLista.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gbxLista.Margin = new System.Windows.Forms.Padding(2);
             this.gbxLista.Name = "gbxLista";
-            this.gbxLista.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gbxLista.Padding = new System.Windows.Forms.Padding(2);
             this.gbxLista.Size = new System.Drawing.Size(716, 142);
             this.gbxLista.TabIndex = 4;
             this.gbxLista.TabStop = false;
@@ -119,7 +123,7 @@ namespace CpParcial2Abct
             this.dgvLista.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.dgvLista.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLista.Location = new System.Drawing.Point(4, 18);
-            this.dgvLista.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvLista.Margin = new System.Windows.Forms.Padding(2);
             this.dgvLista.MultiSelect = false;
             this.dgvLista.Name = "dgvLista";
             this.dgvLista.ReadOnly = true;
@@ -135,7 +139,7 @@ namespace CpParcial2Abct
             this.pnlAcciones.Controls.Add(this.btnEliminar);
             this.pnlAcciones.Controls.Add(this.btnCerrar);
             this.pnlAcciones.Location = new System.Drawing.Point(6, 213);
-            this.pnlAcciones.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlAcciones.Margin = new System.Windows.Forms.Padding(2);
             this.pnlAcciones.Name = "pnlAcciones";
             this.pnlAcciones.Size = new System.Drawing.Size(716, 41);
             this.pnlAcciones.TabIndex = 5;
@@ -143,7 +147,7 @@ namespace CpParcial2Abct
             // btnNuevo
             // 
             this.btnNuevo.Location = new System.Drawing.Point(4, 4);
-            this.btnNuevo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnNuevo.Margin = new System.Windows.Forms.Padding(2);
             this.btnNuevo.Name = "btnNuevo";
             this.btnNuevo.Size = new System.Drawing.Size(75, 32);
             this.btnNuevo.TabIndex = 0;
@@ -154,7 +158,7 @@ namespace CpParcial2Abct
             // 
             this.btnEditar.Enabled = false;
             this.btnEditar.Location = new System.Drawing.Point(85, 4);
-            this.btnEditar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEditar.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditar.Name = "btnEditar";
             this.btnEditar.Size = new System.Drawing.Size(75, 32);
             this.btnEditar.TabIndex = 1;
@@ -165,7 +169,7 @@ namespace CpParcial2Abct
             // 
             this.btnEliminar.Enabled = false;
             this.btnEliminar.Location = new System.Drawing.Point(166, 4);
-            this.btnEliminar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEliminar.Margin = new System.Windows.Forms.Padding(2);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(75, 32);
             this.btnEliminar.TabIndex = 2;
@@ -175,7 +179,7 @@ namespace CpParcial2Abct
             // btnCerrar
             // 
             this.btnCerrar.Location = new System.Drawing.Point(247, 4);
-            this.btnCerrar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCerrar.Margin = new System.Windows.Forms.Padding(2);
             this.btnCerrar.Name = "btnCerrar";
             this.btnCerrar.Size = new System.Drawing.Size(75, 32);
             this.btnCerrar.TabIndex = 3;
@@ -184,6 +188,8 @@ namespace CpParcial2Abct
             // 
             // gbxDatos
             // 
+            this.gbxDatos.Controls.Add(this.cbxCategoria);
+            this.gbxDatos.Controls.Add(this.label1);
             this.gbxDatos.Controls.Add(this.lblCanal);
             this.gbxDatos.Controls.Add(this.cbxCanal);
             this.gbxDatos.Controls.Add(this.lblTituloP);
@@ -199,9 +205,9 @@ namespace CpParcial2Abct
             this.gbxDatos.Controls.Add(this.btnGuardar);
             this.gbxDatos.Controls.Add(this.btnCancelar);
             this.gbxDatos.Location = new System.Drawing.Point(6, 260);
-            this.gbxDatos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gbxDatos.Margin = new System.Windows.Forms.Padding(2);
             this.gbxDatos.Name = "gbxDatos";
-            this.gbxDatos.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.gbxDatos.Padding = new System.Windows.Forms.Padding(2);
             this.gbxDatos.Size = new System.Drawing.Size(716, 150);
             this.gbxDatos.TabIndex = 6;
             this.gbxDatos.TabStop = false;
@@ -221,7 +227,7 @@ namespace CpParcial2Abct
             // 
             this.cbxCanal.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxCanal.Location = new System.Drawing.Point(90, 20);
-            this.cbxCanal.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxCanal.Margin = new System.Windows.Forms.Padding(2);
             this.cbxCanal.Name = "cbxCanal";
             this.cbxCanal.Size = new System.Drawing.Size(166, 21);
             this.cbxCanal.TabIndex = 1;
@@ -239,7 +245,7 @@ namespace CpParcial2Abct
             // txtTitulo
             // 
             this.txtTitulo.Location = new System.Drawing.Point(90, 48);
-            this.txtTitulo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtTitulo.Margin = new System.Windows.Forms.Padding(2);
             this.txtTitulo.MaxLength = 100;
             this.txtTitulo.Name = "txtTitulo";
             this.txtTitulo.Size = new System.Drawing.Size(264, 20);
@@ -258,7 +264,7 @@ namespace CpParcial2Abct
             // txtDescripcion
             // 
             this.txtDescripcion.Location = new System.Drawing.Point(90, 76);
-            this.txtDescripcion.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDescripcion.Margin = new System.Windows.Forms.Padding(2);
             this.txtDescripcion.MaxLength = 250;
             this.txtDescripcion.Name = "txtDescripcion";
             this.txtDescripcion.Size = new System.Drawing.Size(414, 20);
@@ -277,7 +283,7 @@ namespace CpParcial2Abct
             // nudDuracion
             // 
             this.nudDuracion.Location = new System.Drawing.Point(465, 20);
-            this.nudDuracion.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudDuracion.Margin = new System.Windows.Forms.Padding(2);
             this.nudDuracion.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -300,7 +306,7 @@ namespace CpParcial2Abct
             // txtProductor
             // 
             this.txtProductor.Location = new System.Drawing.Point(90, 103);
-            this.txtProductor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtProductor.Margin = new System.Windows.Forms.Padding(2);
             this.txtProductor.MaxLength = 100;
             this.txtProductor.Name = "txtProductor";
             this.txtProductor.Size = new System.Drawing.Size(264, 20);
@@ -320,7 +326,7 @@ namespace CpParcial2Abct
             // 
             this.dtpFechaEstreno.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpFechaEstreno.Location = new System.Drawing.Point(465, 48);
-            this.dtpFechaEstreno.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpFechaEstreno.Margin = new System.Windows.Forms.Padding(2);
             this.dtpFechaEstreno.Name = "dtpFechaEstreno";
             this.dtpFechaEstreno.Size = new System.Drawing.Size(114, 20);
             this.dtpFechaEstreno.TabIndex = 11;
@@ -328,7 +334,7 @@ namespace CpParcial2Abct
             // btnGuardar
             // 
             this.btnGuardar.Location = new System.Drawing.Point(510, 118);
-            this.btnGuardar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnGuardar.Margin = new System.Windows.Forms.Padding(2);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(90, 28);
             this.btnGuardar.TabIndex = 12;
@@ -338,7 +344,7 @@ namespace CpParcial2Abct
             // btnCancelar
             // 
             this.btnCancelar.Location = new System.Drawing.Point(606, 118);
-            this.btnCancelar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCancelar.Margin = new System.Windows.Forms.Padding(2);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(90, 28);
             this.btnCancelar.TabIndex = 13;
@@ -365,6 +371,28 @@ namespace CpParcial2Abct
             // 
             this.erpProductor.ContainerControl = this;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(552, 23);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(57, 13);
+            this.label1.TabIndex = 7;
+            this.label1.Text = "Categoría:";
+            // 
+            // cbxCategoria
+            // 
+            this.cbxCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxCategoria.Location = new System.Drawing.Point(618, 20);
+            this.cbxCategoria.Margin = new System.Windows.Forms.Padding(2);
+            this.cbxCategoria.Name = "cbxCategoria";
+            this.cbxCategoria.Size = new System.Drawing.Size(91, 21);
+            this.cbxCategoria.TabIndex = 14;
+            // 
+            // erpCategoria
+            // 
+            this.erpCategoria.ContainerControl = this;
+            // 
             // FrmPrograma
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -378,7 +406,7 @@ namespace CpParcial2Abct
             this.Controls.Add(this.pnlAcciones);
             this.Controls.Add(this.gbxDatos);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.Name = "FrmPrograma";
             this.Text = "Programas - Parcial2Abct";
@@ -394,6 +422,7 @@ namespace CpParcial2Abct
             ((System.ComponentModel.ISupportInitialize)(this.erpDescripcion)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.erpDuracion)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.erpProductor)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.erpCategoria)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -433,5 +462,8 @@ namespace CpParcial2Abct
         private System.Windows.Forms.ErrorProvider     erpDescripcion;
         private System.Windows.Forms.ErrorProvider     erpDuracion;
         private System.Windows.Forms.ErrorProvider     erpProductor;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.ComboBox cbxCategoria;
+        private System.Windows.Forms.ErrorProvider erpCategoria;
     }
 }

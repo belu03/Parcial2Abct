@@ -8,7 +8,7 @@ namespace ClnParcial2Abct
     {
         public static List<Canal> listar()
         {
-            using (var context = new Parcial2AbctEntities())
+            using (var context = new Parcial2AbctEntities1())
             {
                 return context.Canal
                     .Where(x => x.estado == 1)
